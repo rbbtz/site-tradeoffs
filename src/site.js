@@ -91,7 +91,17 @@
     for (let r = 0; r < runs; r++) { const f = { lawn: draw(), meadow: draw(), shrub: draw(), woods: draw(), carbon: draw() }, o = evaluate(a.cover, f), mine = value(o, brief); costs.push(o.cost); if (others.every((b) => value(evaluate(b.cover, f), brief) <= mine)) wins++; }
     costs.sort((x, y) => x - y); return { share: wins / runs, low: costs[Math.floor(runs * 0.1)], high: costs[Math.floor(runs * 0.9)] };
   }
-  const api = { W, H, N, HA, HOMES, STORM, COVER, PLANTED, site, NEAR, at, xy, runoff, connected, canBuild, evaluate, value, share, search, robust };
+  // The share of any storm that a plan holds, for storms larger or smaller than the one the search used.
+  const held = (cover, rain) => 1 - cover.reduce((n, c) => n + runoff(COVER[c].cn, rain), 0) / (N * rain);
+  // Trees and shrubs fill in over time. 0 is planting day and 1 is full size. Illustrative curves.
+  const GROWN = { lawn: 1, meadow: 2, shrub: 8, woods: 30 };
+  const grown = (kind, year) => (GROWN[kind] ? Math.min(1, 0.18 + 0.82 * (1 - Math.exp((-2.2 * year) / GROWN[kind]))) : 1);
+  // Carbon taken up by a year, with new planting ramping up as it grows. Existing woods count at the full rate.
+  function carbonBy(cover, year) { let sum = 0; for (let y = 1; y <= year; y++) for (let i = 0; i < N; i++) sum += COVER[cover[i]].carbon * HA * (cover[i] === site.cover[i] ? 1 : grown(cover[i], y)); return sum; }
+  const changes = (a, b) => a.reduce((out, c, i) => { if (c !== b[i]) out.push(i); return out; }, []);
+  // Spreadsheet of a plan: area and price by land type.
+  function schedule(cover) { return Object.entries(COVER).map(([k, c]) => { const cells = cover.filter((x) => x === k).length, fresh = cover.filter((x, i) => x === k && site.cover[i] !== k).length; return { kind: c.name, hectares: Math.round(cells * HA * 100) / 100, added: Math.round(fresh * HA * 100) / 100, cost: k === 'home' ? Math.round(cover.reduce((n, x, i) => n + (x === 'home' ? 9000 + 5200 * site.toRoad[i] + 900 * site.slope[i] : 0), 0)) : Math.round(fresh * HA * c.cost) }; }); }
+  const api = { held, grown, carbonBy, changes, schedule, W, H, N, HA, HOMES, STORM, COVER, PLANTED, site, NEAR, at, xy, runoff, connected, canBuild, evaluate, value, share, search, robust };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.Site = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
