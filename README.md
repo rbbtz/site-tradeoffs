@@ -4,6 +4,8 @@
 
 [Open the live page](https://rbbtz.github.io/site-tradeoffs/)
 
+[![Test](https://github.com/rbbtz/site-tradeoffs/actions/workflows/test.yml/badge.svg)](https://github.com/rbbtz/site-tradeoffs/actions/workflows/test.yml)
+
 ![A raised drawing of 24 hectares with woods, meadow, homes and a stream](docs/screenshot.png)
 
 The site is invented. Prices and growth rates are rough placeholders. Use it to compare plans and not to budget one.
@@ -73,7 +75,27 @@ Open `index.html` in a browser. There is nothing to install.
 ```
 git clone https://github.com/rbbtz/site-tradeoffs
 cd site-tradeoffs
-node --test
+npm test
+```
+
+## Quality checks
+
+GitHub Actions runs these on every change:
+
+| Check | Tool |
+|---|---|
+| Code style and common mistakes | [Biome](https://biomejs.dev) |
+| Calculations | Node's built-in test runner |
+| Every page in a real browser, at desktop and phone size | [Playwright](https://playwright.dev) |
+| Accessibility rules, WCAG 2.1 AA | [axe](https://github.com/dequelabs/axe-core) |
+
+The plan search runs in a Web Worker, so the page never freezes while it works.
+
+```
+npm install
+npm run lint
+npm test
+npm run e2e
 ```
 
 ## About
