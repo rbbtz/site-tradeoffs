@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Trade-offs</title><meta name="description" content="Say what a piece of land should do, lock what cannot change, and compare the plans a search finds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e3c565'/%3E%3Cpath d='M0 20c8-6 14 4 32-6v18H0z' fill='%233f7a4d'/%3E%3Cpath d='M20 0c-3 10 5 18 0 32' fill='none' stroke='%234a90b8' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap"><link rel="stylesheet" href="src/style.css"></head>
+<body><main>
+<header><p class="name">Site Trade-offs</p><h1 id="headline">Searching for plans</h1></header>
+<div class="desk"><section class="map" aria-label="Site plan"><canvas id="plan" width="1200" height="800" tabindex="0" role="img"></canvas><ul id="legend"></ul></section>
+<section class="brief" aria-label="Brief"><h2>What should this land do?</h2><div id="goals"></div>
+<label class="slide">Spend up to <b id="budgettext"></b><input id="budget" type="range" min="900000" max="2200000" step="50000"></label>
+<h2>What cannot change?</h2><label class="tick"><input type="checkbox" id="keepWoods"> Keep every existing tree</label><label class="tick"><input type="checkbox" id="buffer"> Keep homes at least 60 m from the stream</label>
+<label class="slide" for="brush">Click the map to fix a spot as</label><select id="brush"><option value="">Nothing, just look</option><option value="woods">Woods</option><option value="shrub">Shrubland</option><option value="meadow">Meadow</option><option value="lawn">Lawn</option><option value="open">Undo a fixed spot</option></select>
+<p><button id="run" type="button">Find plans</button> <button id="reset" type="button" class="plain">Start over</button></p><p id="status" role="status"></p></section></div>
+<section><h2>Four answers to compare</h2><p>All four fit 48 homes and follow your limits. Pick one to see it on the map.</p><div id="options"></div></section>
+<section class="pair"><div><h2>What more habitat costs</h2><p>The line shows the most habitat found at each level of spending. Dots are other plans the search tried.</p><canvas id="cloud" width="1100" height="720" role="img"></canvas></div>
+<div><h2>What you give up</h2><div id="give"></div><h2>How far to trust it</h2><p id="trust"></p></div></section>
+<footer>The site is invented. Runoff uses the USDA's published curve number method for a 75 mm storm on slow-draining soil. Prices and growth rates are rough placeholders, so use this to compare plans and not to budget one. Connected habitat is effective mesh size: the area an animal can reach without leaving cover, averaged over the site.</footer>
+</main><script src="src/site.js"></script><script src="src/app.js"></script></body></html>
