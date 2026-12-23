@@ -4,7 +4,7 @@
 
 [Open the live page](https://rbbtz.github.io/site-tradeoffs/)
 
-![A site plan beside the goals and limits that shaped it](docs/screenshot.png)
+![A raised drawing of 24 hectares with woods, meadow, homes and a stream](docs/screenshot.png)
 
 The site is invented. Prices and growth rates are rough placeholders. Use it to compare plans and not to budget one.
 
@@ -31,6 +31,12 @@ This is a prototype of the part in between: the page where someone says what the
 | What more habitat costs | Shows where extra money stops buying much |
 | What you give up | States the loss for the chosen plan against the best of the four |
 | How far to trust it | Repeats the comparison with prices and growth rates shifted by about 30% |
+| Raised view that turns | A slope and a line of trees are easier to judge from the side than from above |
+| Year slider | Shows planting day beside year forty, when the trees have grown |
+| Storm slider | Tests the plan on storms it was not designed for |
+| Only what changes | Fades everything that stays the same |
+| Kept plans | Shows what a change to the brief bought |
+| Drawing and schedule to download | A meeting needs a picture and a price list |
 
 With the opening settings, the chosen plan stays ahead in 56% of those repeats. The page says that is close, and that the runner-up deserves a hard look. A tool that hid this would be easier to believe and less useful.
 
@@ -44,6 +50,10 @@ The land is a 30 by 20 grid covering 24 hectares. A search called simulated anne
 | Connected habitat | Effective mesh size | Jaeger, 2000 |
 | Carbon | Yearly rate per land type | My placeholders |
 | Cost | Price per land type and home | My placeholders |
+
+## How the design works
+
+It is laid out as a landscape architect's drawing board. The land is the only thing in full color. Controls are thin ink lines, so they never compete with the plan. The raised view is drawn from the same grid the search uses, which means that every tree and house on screen is one the model counted.
 
 ## Limits
 
