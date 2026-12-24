@@ -252,8 +252,8 @@
       Y = (v) => c.height - B - (v / y1) * (c.height - B - 30);
     g.clearRect(0, 0, c.width, c.height);
     g.font = '500 23px Jost, sans-serif';
-    g.fillStyle = '#526871';
-    g.strokeStyle = '#d3dcdd';
+    g.fillStyle = '#505050';
+    g.strokeStyle = '#d9d9d9';
     g.textAlign = 'right';
     const s = y1 > 4 ? 2 : 1;
     for (let v = 0; v < y1; v += s) {
@@ -272,7 +272,7 @@
       g.arc(X(a), Y(b), 5, 0, 7);
       g.fill();
     });
-    g.strokeStyle = '#12303e';
+    g.strokeStyle = '#101010';
     g.lineWidth = 5;
     g.beginPath();
     curve.forEach(([a, b], i) => (i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b))));
@@ -283,7 +283,7 @@
         y = Y(b);
       g.beginPath();
       g.arc(x, y, i === chosen ? 15 : 10, 0, 7);
-      g.fillStyle = i === chosen ? '#c9593d' : '#12303e';
+      g.fillStyle = i === chosen ? '#1f3fd6' : '#101010';
       g.fill();
       g.strokeStyle = '#fff';
       g.lineWidth = 3;
@@ -292,7 +292,7 @@
     });
     const o = pts[chosen];
     g.font = '700 25px Jost, sans-serif';
-    g.fillStyle = '#12303e';
+    g.fillStyle = '#101010';
     const right = X(o[0]) > c.width * 0.6;
     g.textAlign = right ? 'right' : 'left';
     g.fillText(plans[chosen].name, X(o[0]) + (right ? -24 : 24), Y(o[1]) + (right ? 46 : 8));
