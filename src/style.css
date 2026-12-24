@@ -1,4 +1,17 @@
 /* A landscape architect's board: pale drafting film, dark ink lines, land colors only on the land. Jost follows the geometric lettering of 1920s drawing offices. */
+/* Arial sized to match Jost, so the page does not move when the font arrives. */
+@font-face {
+  font-family: "Jost Backup";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  font-weight: 400;
+  size-adjust: 96.1%;
+}
+@font-face {
+  font-family: "Jost Backup";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Medium");
+  font-weight: 500;
+  size-adjust: 100.2%;
+}
 :root {
   --ink: #12303e;
   --soft: #4d646e;
@@ -19,6 +32,7 @@ body {
   color: var(--ink);
   font:
     400 18px / 1.5 Jost,
+    "Jost Backup",
     system-ui,
     sans-serif;
 }
