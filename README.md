@@ -55,7 +55,7 @@ The land is a 30 by 20 grid covering 24 hectares. A search called simulated anne
 
 ## How the design works
 
-It is laid out as a landscape architect's drawing board. The land is the only thing in full color. Controls are thin ink lines, so they never compete with the plan. The raised view is drawn from the same grid the search uses, which means that every tree and house on screen is one the model counted.
+The land is an axonometric drawing in flat color, the way Bauhaus architects showed rooms and buildings: cobalt ground, white land, flat red roofs. Colors carry meaning, so the legend and the brush use the same ones. The raised view is drawn from the same grid the search uses, which means that every tree and house on screen is one the model counted.
 
 ## Limits
 
