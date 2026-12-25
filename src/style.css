@@ -13,11 +13,11 @@
   size-adjust: 100.2%;
 }
 :root {
-  --ink: #101010;
-  --soft: #505050;
-  --film: #1f3fd6;
-  --line: #c9c9c9;
-  --roof: #ff3b2f;
+  --ink: #253122;
+  --soft: #55604f;
+  --film: #437742;
+  --line: #c9cfc4;
+  --roof: #f48067;
   color-scheme: light;
 }
 * {
@@ -77,7 +77,7 @@ h1 {
 #status {
   min-height: 1.5em;
   font-weight: 500;
-  color: #ffd21f;
+  color: #fff;
 }
 main {
   padding: 0 clamp(16px, 3.5vw, 52px);
@@ -123,8 +123,8 @@ button {
   border-radius: 0;
 }
 button:hover {
-  background: #ffd21f;
-  color: #101010;
+  background: #f5ecc2;
+  color: #253122;
 }
 .group button + button {
   margin-left: -3px;
@@ -186,10 +186,10 @@ button:hover {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 30px 64px;
-  background: #ffd21f;
+  background: #f5ecc2;
   padding: 30px clamp(18px, 3vw, 40px) 34px;
   margin-top: 34px;
-  --soft: #3d3820;
+  --soft: #253122;
 }
 section {
   margin-top: 52px;
@@ -228,8 +228,8 @@ h2 {
   color: #fff;
 }
 .go button:not(.plain):hover {
-  background: #ffd21f;
-  color: #101010;
+  background: #f5ecc2;
+  color: #253122;
 }
 #run.due {
   background: var(--film);
@@ -261,7 +261,7 @@ button:disabled {
 #options canvas {
   width: 100%;
   height: auto;
-  background: #1f3fd6;
+  background: #437742;
 }
 #options b {
   font-size: 21px;
@@ -342,7 +342,7 @@ footer a {
 }
 .below .slide input,
 .below .tick input {
-  accent-color: #ffd21f;
+  accent-color: #f5ecc2;
 }
 @media (max-width: 900px) {
   .brief,

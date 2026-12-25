@@ -11,13 +11,13 @@
    * carbon  tonnes of CO2 taken up per hectare per year while growing (illustrative)
    */
   const COVER = {
-    lawn: { name: 'Lawn', color: '#f1f3f8', cn: 74, cost: 30000, carbon: 1, habitat: false },
-    meadow: { name: 'Meadow', color: '#ffd21f', cn: 71, cost: 22000, carbon: 2.5, habitat: true },
-    shrub: { name: 'Shrubland', color: '#b6e3c4', cn: 65, cost: 48000, carbon: 5, habitat: true },
-    woods: { name: 'Woods', color: '#0f9d58', cn: 70, cost: 62000, carbon: 9, habitat: true },
-    home: { name: 'Homes', color: '#ff3b2f', cn: 98, cost: 0, carbon: 0, habitat: false },
-    road: { name: 'Road', color: '#101010', cn: 98, cost: 0, carbon: 0, habitat: false },
-    water: { name: 'Stream', color: '#7fc4ff', cn: 100, cost: 0, carbon: 0, habitat: false },
+    lawn: { name: 'Lawn', color: '#edefe8', cn: 74, cost: 30000, carbon: 1, habitat: false },
+    meadow: { name: 'Meadow', color: '#f5ecc2', cn: 71, cost: 22000, carbon: 2.5, habitat: true },
+    shrub: { name: 'Shrubland', color: '#b5d6a9', cn: 65, cost: 48000, carbon: 5, habitat: true },
+    woods: { name: 'Woods', color: '#2f5a30', cn: 70, cost: 62000, carbon: 9, habitat: true },
+    home: { name: 'Homes', color: '#f48067', cn: 98, cost: 0, carbon: 0, habitat: false },
+    road: { name: 'Road', color: '#253122', cn: 98, cost: 0, carbon: 0, habitat: false },
+    water: { name: 'Stream', color: '#a5c8d1', cn: 100, cost: 0, carbon: 0, habitat: false },
   };
   const PLANTED = ['lawn', 'meadow', 'shrub', 'woods'],
     HOMES = 48,

@@ -3,13 +3,13 @@
   const S = window.Site,
     { W, H, N } = S;
   const INK = {
-    lawn: ['#f1f3f8', '#d5dbe8'],
-    meadow: ['#ffd21f', '#e0b400'],
-    shrub: ['#b6e3c4', '#8fcaa2'],
-    woods: ['#8fd0a5', '#5fb27c'],
-    home: ['#f1f3f8', '#d5dbe8'],
-    road: ['#101010', '#000000'],
-    water: ['#7fc4ff', '#4ea5ef'],
+    lawn: ['#edefe8', '#c9cfc4'],
+    meadow: ['#f5ecc2', '#ddd09a'],
+    shrub: ['#b5d6a9', '#9cc48f'],
+    woods: ['#9cc48f', '#7fb071'],
+    home: ['#edefe8', '#c9cfc4'],
+    road: ['#253122', '#253122'],
+    water: ['#a5c8d1', '#86abb5'],
   };
   const noise = (i, k) => {
     const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
@@ -119,11 +119,11 @@
         east = corner(x + 1, y) + corner(x + 1, y + 1) - corner(x, y) - corner(x, y + 1),
         shade = Math.max(-0.16, Math.min(0.16, east * 0.07 * (o.turn < 2 ? 1 : -1)));
       const dim = old && old[i] === k;
-      poly(q, dim ? '#5b74e6' : INK[k][0]);
+      poly(q, dim ? '#79a874' : INK[k][0]);
       poly(
         q,
         shade > 0 ? `rgba(255,255,255,${shade})` : `rgba(20,36,46,${-shade})`,
-        dim ? '#5b74e6' : INK[k][0],
+        dim ? '#79a874' : INK[k][0],
       );
       if (!dim) tall.push(i);
     });
@@ -170,8 +170,8 @@
         ['n', 'w'],
         ['w', 's'],
       ][o.turn];
-    edge(sides[front[0]], '#c4cdea');
-    edge(sides[front[1]], '#9fabd6');
+    edge(sides[front[0]], '#c9cfc4');
+    edge(sides[front[1]], '#a9b19c');
     // Plants and houses, back to front.
     tall.forEach((i) => {
       const [x, y] = S.xy(i),
@@ -183,13 +183,13 @@
           const [a, b] = v.at(x + 0.2 + noise(i, t) * 0.6, y + 0.2 + noise(i, t + 9) * 0.6, z),
             r = u * (0.3 + 0.14 * noise(i, t + 5)) * (0.3 + 0.7 * size),
             up = u * 0.95 * size;
-          g.strokeStyle = '#101010';
+          g.strokeStyle = '#253122';
           g.lineWidth = Math.max(1, u * 0.07);
           g.beginPath();
           g.moveTo(a, b);
           g.lineTo(a, b - up);
           g.stroke();
-          g.fillStyle = ['#0f9d58', '#13b066', '#0b8449'][t];
+          g.fillStyle = ['#2f5a30', '#3a6b3a', '#264a27'][t];
           g.beginPath();
           g.ellipse(a, b - up - r * 0.35, r, r, 0, 0, 7);
           g.fill();
@@ -203,7 +203,7 @@
         for (let t = 0; t < 4; t++) {
           const [a, b] = v.at(x + 0.15 + noise(i, t) * 0.7, y + 0.15 + noise(i, t + 9) * 0.7, z),
             r = u * 0.19 * (0.4 + 0.6 * size);
-          g.fillStyle = t % 2 ? '#2f9e63' : '#1c7f4a';
+          g.fillStyle = t % 2 ? '#4b8049' : '#2f5a30';
           g.beginPath();
           g.arc(a, b - r * 0.7, r, 0, 7);
           g.fill();
@@ -212,7 +212,7 @@
         g.lineWidth = 1.3;
         for (let t = 0; t < 4; t++) {
           const [a, b] = v.at(x + 0.1 + noise(i, t) * 0.8, y + 0.1 + noise(i, t + 9) * 0.8, z);
-          g.strokeStyle = t % 2 ? '#c99700' : '#a87c00';
+          g.strokeStyle = t % 2 ? '#ddd09a' : '#b8a865';
           g.beginPath();
           g.moveTo(a, b);
           g.lineTo(a + u * 0.05, b - u * 0.26 * size);
@@ -250,11 +250,11 @@
                     [e, e],
                   ];
         const [A, B, C] = front_;
-        poly([P(...A, 0), P(...B, 0), P(...B, tall_), P(...A, tall_)], '#ffffff', '#101010');
-        poly([P(...B, 0), P(...C, 0), P(...C, tall_), P(...B, tall_)], '#c9cfdd', '#101010');
+        poly([P(...A, 0), P(...B, 0), P(...B, tall_), P(...A, tall_)], '#ffffff', '#253122');
+        poly([P(...B, 0), P(...C, 0), P(...C, tall_), P(...B, tall_)], '#c9cfc4', '#253122');
         const D = [A[0] + C[0] - B[0], A[1] + C[1] - B[1]],
           roof = [A, B, C, D].map((q) => P(...q, tall_));
-        poly(roof, '#ff3b2f', '#101010');
+        poly(roof, '#f48067', '#253122');
       }
     });
     g.lineWidth = 3;
@@ -268,7 +268,7 @@
           [x, y + 1],
         ].map(([a, b]) => v.at(a, b, corner(a, b))),
         null,
-        '#101010',
+        '#253122',
       );
     });
     return v;
@@ -283,7 +283,7 @@
         X = x * c,
         Y = y * c,
         dim = o.compare && o.compare[i] === k;
-      g.fillStyle = dim ? '#5b74e6' : INK[k][0];
+      g.fillStyle = dim ? '#79a874' : INK[k][0];
       g.fillRect(X, Y, c + 0.5, c + 0.5);
       if (!o.detail || dim) continue;
       if (k === 'woods')
@@ -291,26 +291,26 @@
           const a = X + noise(i, t) * c,
             b = Y + noise(i, t + 9) * c,
             r = c * 0.33;
-          g.fillStyle = '#0f9d58';
+          g.fillStyle = '#2f5a30';
           g.beginPath();
           g.arc(a, b, r, 0, 7);
           g.fill();
-          g.strokeStyle = '#075c33';
+          g.strokeStyle = '#1f3d20';
           g.lineWidth = 1;
           g.stroke();
-          g.fillStyle = '#075c33';
+          g.fillStyle = '#1f3d20';
           g.fillRect(a - 1, b - 1, 2, 2);
         }
       if (k === 'shrub')
         for (let t = 0; t < 4; t++) {
-          g.strokeStyle = '#1c7f4a';
+          g.strokeStyle = '#2f5a30';
           g.lineWidth = 1.2;
           g.beginPath();
           g.arc(X + noise(i, t) * c, Y + noise(i, t + 9) * c, c * 0.12, 0, 7);
           g.stroke();
         }
       if (k === 'meadow') {
-        g.strokeStyle = '#a87c00';
+        g.strokeStyle = '#b8a865';
         g.lineWidth = 1.2;
         for (let t = 0; t < 3; t++) {
           const a = X + noise(i, t) * c,
@@ -323,9 +323,9 @@
         }
       }
       if (k === 'home') {
-        g.fillStyle = '#ff3b2f';
+        g.fillStyle = '#f48067';
         g.fillRect(X + c * 0.2, Y + c * 0.24, c * 0.6, c * 0.52);
-        g.strokeStyle = '#101010';
+        g.strokeStyle = '#253122';
         g.lineWidth = 1.2;
         g.strokeRect(X + c * 0.2, Y + c * 0.24, c * 0.6, c * 0.52);
         g.beginPath();
@@ -336,7 +336,7 @@
     }
     if (o.detail) {
       g.lineWidth = 3;
-      g.strokeStyle = '#101010';
+      g.strokeStyle = '#253122';
       (o.locks || []).forEach((l) => {
         const [x, y] = S.xy(l.i);
         g.strokeRect(x * c + 2, y * c + 2, c - 4, c - 4);

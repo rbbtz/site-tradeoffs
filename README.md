@@ -55,7 +55,9 @@ The land is a 30 by 20 grid covering 24 hectares. A search called simulated anne
 
 ## How the design works
 
-The land is an axonometric drawing in flat color, the way Bauhaus architects showed rooms and buildings: cobalt ground, white land, flat red roofs. Colors carry meaning, so the legend and the brush use the same ones. The raised view is drawn from the same grid the search uses, which means that every tree and house on screen is one the model counted.
+The land is an axonometric drawing in flat color, the way Bauhaus architects showed rooms and buildings: green ground, pale land, flat coral roofs. Colors carry meaning, so the legend and the brush use the same ones. The raised view is drawn from the same grid the search uses, which means that every tree and house on screen is one the model counted.
+
+The colors come from one set in _A Dictionary of Color Combinations_, which Sanzo Wada began in the 1930s. Every project of mine uses the same set.
 
 ## Limits
 
